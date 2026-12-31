@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWINS: A Foundation Model for Two-Sample Testing</title>
+<meta name="description" content="A foundation model for two-sample testing. It tells you whether two samples differ, in what way and in which variables. Play against it, or test your own table in the browser.">
+<link rel="canonical" href="https://twins-test.github.io/">
+<link rel="alternate" hreflang="en" href="https://twins-test.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://twins-test.github.io/cn/">
+<meta property="og:title" content="TWINS · Twins? Or lookalikes?">
+<meta property="og:description" content="A foundation model for two-sample testing. Play against it, or test your own table in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://twins-test.github.io/">
+<meta property="og:image" content="https://twins-test.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Guojun Zhu, Chaoqi Wu, Mingshuo Liu, Zexi Cai, Doudou Zhou">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0b16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0b16'/%3E%3Ccircle cx='12' cy='16' r='7' fill='%231fae8f'/%3E%3Ccircle cx='20' cy='16' r='7' fill='%239a7bff' fill-opacity='.85'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0c0b16;--card:#141226;--card2:#1b1833;--line:#2b2748;--ink:#f3f1fb;--mut:#aaa5c8;--x:#1fae8f;--x-t:#63e0c3;--y:#9a7bff;--y-t:#c0adff;--gold:#f2c14e;
+--sans:"Inter","SF Pro Display",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;text-wrap:balance;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}h1,h2,h3,p,figure,ul{margin:0}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:50;background:var(--card);padding:8px 14px}
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px clamp(16px,4vw,44px);background:#0c0b16d9;backdrop-filter:blur(14px);border-bottom:1px solid #1d1a33}
+.mark{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.03em;text-decoration:none}.mark i{width:14px;height:14px;border-radius:50%;background:var(--x);box-shadow:8px 0 0 -0px color-mix(in srgb,var(--y) 88%,transparent);margin-right:8px}
+nav{display:flex;gap:clamp(10px,2vw,24px);align-items:center;font-size:15px}nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}nav .pill{border:1px solid var(--line);padding:5px 13px;border-radius:99px;color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(80px,12vh,130px) clamp(18px,4vw,40px) 0}
+h2{font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-.04em;font-weight:800;text-wrap:balance}
+.sub{color:var(--mut);font-size:clamp(17px,1.7vw,20px);max-width:43em;margin-top:16px;text-wrap:balance}.sub b{color:var(--ink)}
+.fine{color:var(--mut);font-size:14.5px;margin-top:18px;max-width:58em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:99px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:650;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:#544d86}.btn.hot{background:var(--gold);border-color:var(--gold);color:#1b1405}.btn.hot:hover{background:#ffd36b}.btn.small{min-height:40px;padding:0 16px;font-size:15px}.btn[disabled],.btn.off{opacity:.42;cursor:not-allowed;transform:none}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden}#cloud{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 62% at 24% 50%,#0c0b16f0 14%,#0c0b1699 50%,transparent 78%),linear-gradient(transparent 82%,var(--bg));pointer-events:none}
+.hero-in{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;padding:90px clamp(18px,4vw,40px) 70px}
+h1{font-size:clamp(27px,7.2vw,78px);line-height:1.06;letter-spacing:-.045em;font-weight:850}h1 span{display:block}h1 .a{color:var(--x-t)}h1 .b{color:var(--y-t)}
+.kick{font-size:clamp(13px,1.7vw,21px);font-weight:650;color:var(--gold);margin-bottom:20px;letter-spacing:-.005em}
+.tagline{font-size:clamp(22px,3vw,36px);font-weight:700;letter-spacing:-.02em;margin-top:20px;line-height:1.2}.tagline span:first-child{color:var(--x-t)}.tagline span:last-child{color:var(--y-t)}
+.lead{font-size:clamp(18px,2vw,23px);line-height:1.5;max-width:30em;margin-top:20px;color:#d2cde8}.lead b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.stats{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:44px;font-size:15px;color:var(--mut)}.stats li{max-width:15em}.stats b{display:block;font-size:30px;letter-spacing:-.03em;color:var(--ink);line-height:1.15}
+.hero-note{position:absolute;z-index:2;right:clamp(18px,4vw,44px);bottom:22px;font-size:13.5px;color:var(--mut);max-width:25em;text-align:right}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.6vw,30px);margin-top:36px}
+.key{display:inline-flex;align-items:center;gap:7px;margin-right:16px;font-size:14.5px;color:var(--mut)}.key i{width:11px;height:11px;border-radius:50%;background:var(--x)}.key.y i{background:var(--y);border-radius:1px;transform:rotate(45deg) scale(.86)}.key.t i{background:var(--gold);border-radius:3px}.key.o i{background:#6d678f;border-radius:3px}
+.game{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:14px;background:#100e1f;padding:0;cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s,opacity .3s}.tile:hover:not([disabled]){transform:scale(1.025);border-color:#6a62a6}.tile canvas{position:absolute;inset:0;width:100%;height:100%}.tile[disabled]{cursor:default}
+.tile .tag{white-space:nowrap;position:absolute;left:8px;top:7px;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:#0c0b16cc;opacity:0;transition:opacity .3s}.tile.show .tag{opacity:1}.tile.dim{opacity:.38}.tile.real{border:2px solid var(--gold)}.tile.mine{outline:2px solid #fff;outline-offset:2px}
+.round{font-size:14.5px;color:var(--mut)}.side h3{font-size:clamp(20px,5.9vw,26px);letter-spacing:-.02em;line-height:1.2;margin:4px 0 10px}.side p{color:var(--mut)}.side p b{color:var(--ink)}
+.score{display:flex;gap:26px;margin:20px 0;font-size:15px;color:var(--mut)}.score b{display:block;font-size:32px;line-height:1.1;color:var(--ink);letter-spacing:-.03em}
+.sb{display:grid;grid-template-columns:22px 1fr 44px;gap:8px;align-items:center;font-size:13.5px;color:var(--mut);height:21px}.sb i{height:12px;background:#6d678f;border-radius:0 4px 4px 0;width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}.sb.top i{background:var(--gold)}.sb.top{color:var(--ink)}.sb span:last-child{font-variant-numeric:tabular-nums}
+.meter{height:6px;border-radius:9px;background:#2b2748;overflow:hidden;margin-top:12px}.meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;background:#100e1f;border:1px solid var(--line);border-radius:99px;padding:5px}.seg button{border:0;background:none;border-radius:99px;padding:7px 15px;cursor:pointer;color:var(--mut);font-size:15px;font-weight:600}.seg button[aria-pressed=true]{background:var(--card2);color:var(--ink);box-shadow:0 0 0 1px #4b4480}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3.4vw,46px);align-items:center;margin-top:24px}
+.two canvas{width:100%;aspect-ratio:1.25;display:block}.cap{font-size:15px;color:var(--mut);margin-top:8px}
+.hb{display:grid;grid-template-columns:10.5em 1fr;gap:12px;align-items:center;height:42px;font-size:15.5px;color:var(--mut)}.hb.me{color:var(--ink);font-weight:700}.hb .tr{position:relative;height:18px;border-left:1px solid #4a4472}.hb .tr i{position:absolute;left:0;top:0;height:18px;border-radius:0 4px 4px 0;background:#6d678f;transition:width .6s cubic-bezier(.2,.8,.2,1)}.hb.me .tr i{background:var(--gold)}.hb .tr span{position:absolute;top:-4px;padding-left:9px;transition:left .6s cubic-bezier(.2,.8,.2,1);font-variant-numeric:tabular-nums;color:var(--ink)}
+.heat{overflow-x:auto;margin-top:30px;padding-bottom:8px}.heat table{border-collapse:separate;border-spacing:2px;font-size:13px;min-width:900px;width:100%}.heat th{font-weight:500;color:var(--mut);text-align:left;white-space:nowrap}.heat thead th.c{height:128px;vertical-align:bottom;padding:0}.heat thead th.c div{writing-mode:vertical-rl;transform:rotate(180deg);line-height:1.1;margin:0 auto}.heat .grp th{padding:0 0 4px;color:var(--ink);border-bottom:1px solid var(--line);text-align:center}.heat td{text-align:center;height:26px;border-radius:4px;font-variant-numeric:tabular-nums}.heat td.best{outline:2px solid #fff;outline-offset:-2px;font-weight:700}.heat tr.me th{color:var(--gold);font-weight:700}.heat .gap{width:8px}
+.inc{position:relative}.inc svg{width:100%;height:auto;display:block}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}.facts div{border-top:1px solid var(--line);padding-top:12px;font-size:15px;color:var(--mut)}.facts b{display:block;font-size:27px;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
+.tip{position:fixed;z-index:40;pointer-events:none;background:#241f45;border:1px solid #4b4480;border-radius:10px;padding:7px 11px;font-size:14px;max-width:250px;opacity:0;transition:opacity .12s}.tip b{display:block;font-size:15.5px}
+.drop{border:1.5px dashed #544d86;border-radius:18px;padding:26px;text-align:center;color:var(--mut);cursor:pointer;display:block}.drop.over{background:var(--card2);border-color:var(--gold)}.drop b{color:var(--ink)}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}.row label{color:var(--mut);font-size:15px;display:flex;gap:8px;align-items:center}select{background:#100e1f;border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:15em}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;margin-top:26px}.verdict h3{font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.035em}.verdict svg{width:100%;height:auto}
+.vt{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}.vt th{text-align:left;color:var(--mut);font-weight:500;padding:6px 0;border-bottom:1px solid var(--line)}.vt td{padding:7px 0;border-bottom:1px solid #211d3b}.vt td:not(:first-child),.vt th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.vt tr.hit td:first-child:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--gold);margin-right:9px}
+footer{border-top:1px solid #1d1a33;margin-top:110px;padding:34px clamp(18px,4vw,40px) 60px;color:var(--mut);font-size:14.5px}footer div{max-width:1040px;margin:0 auto}footer p+p{margin-top:8px}
+h4{font-size:22px;letter-spacing:-.02em;margin:0 0 14px}.more .two-up{border-top:1px solid var(--line);padding-top:26px}.kb{display:grid;grid-template-columns:10.5em 1fr 3em;gap:10px;align-items:center;min-height:34px;font-size:15.5px;color:var(--mut)}.kb.in{color:var(--ink);font-weight:600}.kb .tr{height:14px;border-left:1px solid #4a4472}.kb .tr i{display:block;height:14px;background:#6d678f;border-radius:0 4px 4px 0}.kb.in .tr i{background:var(--gold)}.kb small{grid-column:2/4;font-size:13.5px;font-weight:400;color:var(--mut);margin:-5px 0 5px}.kb>span:last-of-type{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media(max-width:1000px){.facts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.seg{border-radius:22px}.game,.two,.verdict{grid-template-columns:1fr}nav a:not(.pill){display:none}.hero-note{position:static;text-align:left;padding:0 18px 20px;max-width:none}.hero{display:block}.hero-in{padding-top:120px}.hb{grid-template-columns:8.4em 1fr;font-size:14px}.kb{grid-template-columns:8.6em 1fr 2.6em;font-size:14.5px}}
+.heat:lang(zh) thead th.c div{transform:none;text-orientation:upright;letter-spacing:.06em}.drop small{display:block;font-size:14px;color:var(--mut);margin-top:6px}[hidden]{display:none!important}
+.vt th:not(:first-child),.vt td:not(:first-child){white-space:nowrap;padding-left:12px}.row label{white-space:nowrap}
+@media(max-width:560px){.row select{max-width:min(50vw,calc(100vw - 220px))}.tile .tag{font-size:10.5px;left:4px;top:4px;padding:1px 6px}.seg button{font-size:13.5px;padding:7px 11px}.facts b{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.who{font-size:clamp(17px,1.9vw,21px);font-weight:650;margin-top:52px;line-height:1.7}.who sup,.aff sup{font-size:.68em;line-height:0;color:var(--gold);font-weight:600}.aff{list-style:none;padding:0;margin-top:14px;color:var(--mut);font-size:14.5px;line-height:1.75}.who span,.aff span{display:inline-block}
+</style>
+</head>
+<body>
+<a class="skip" href="#play">Skip to the game</a>
+<header class="bar"><a class="mark" href="#top"><i></i>TWINS</a>
+<nav><a href="#play">Play</a><a href="#five">Five changes</a><a href="#income">Real data</a><a href="#kinds">Results</a><a class="pill" href="cn/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="pill" href="#try">Test your table</a></nav></header>
+<main id="top">
+<section class="hero"><canvas id="cloud" aria-hidden="true"></canvas>
+<div class="hero-in"><p class="kick">TWINS: TWo-sample INference with Synthetic pretraining</p><h1><span class="a">A Foundation Model</span><span class="b">for Two-Sample Testing</span></h1><p class="tagline"><span>Twins?</span> <span>Or lookalikes?</span></p>
+<p class="lead">Two samples can look alike and still come from different distributions. <b>TWINS</b> tells you whether they differ, in what way and in which variables. It was trained once, on simulated data, and needs no training on yours.</p>
+<p class="cta"><a class="btn hot" href="#play">Play against TWINS</a><a class="btn" href="#try">Test your own table</a><a class="btn off" data-link="paper" aria-disabled="true">Paper on arXiv, soon</a></p>
+<ul class="stats"><li><b data-n="m0"></b>average power, against <span data-n="m1"></span> for the best of the other 21 tests compared</li><li><b data-n="h0"></b>on kinds of change left out of its training, against <span data-n="h1"></span></li><li><b>0 rows</b>of your data uploaded. The model runs in your browser</li></ul></div>
+<p class="hero-note">Behind this text: one cloud of points. Its colours are shuffled again and again. Now and then the true ones appear.</p></section>
+
+<section id="play" class="wrap"><h2>One colouring is real. Find it.</h2>
+<p class="sub">All nine tiles show the same points. Two samples were mixed, and one tile shows who came from which. The other eight are coloured at random. <b>TWINS was trained on exactly this question</b>, on simulated data.</p>
+<div class="panel game"><div class="tiles" id="tiles"></div><div class="side" id="side" aria-live="polite"></div></div>
+<p class="fine">New data are drawn at every visit, and TWINS plays live on your computer. It can lose, too.</p></section>
+
+<section id="five" class="wrap"><h2>Five ways to differ. One test.</h2>
+<p class="sub">Each test sees 50 observations per sample and may raise a false alarm in 5% of the cases. How often does it notice the change?</p>
+<div class="panel"><div class="seg" id="fseg" role="group" aria-label="Kind of change"></div><div class="two"><figure><canvas id="fpic" width="900" height="720" role="img"></canvas><p class="cap"><span class="key"><i></i>First sample</span><span class="key y"><i></i>Second sample</span></p><p class="cap" id="fcap"></p></figure><div id="fbars"></div></div></div>
+<p class="fine">Power at level 0.05 over 500 simulated data sets per change (Table 1 of the paper). The correlation and the three-way dependence are kinds of change used in training.</p></section>
+
+<section id="income" class="wrap"><h2>Reword a question, change the income.</h2>
+<p class="sub">In 2014, a US survey asked some households about their income in the usual way and others, chosen at random, with redesigned questions. Did the answers change? And which ones? We gave TWINS <b>250 households of each kind</b> and 82 variables.</p>
+<div class="panel inc"><div class="row" style="margin:0 0 14px"><div class="seg" role="group" aria-label="Households"><button type="button" id="i0" aria-pressed="true">The 500 households TWINS saw</button><button type="button" id="i1" aria-pressed="false">64,343 other households</button></div></div><div id="iplot"></div><p class="cap" id="icap" aria-live="polite"></p>
+<div class="facts"><div><b data-n="ip"></b>is the p-value of TWINS. The answers changed</div><div><b data-n="is"></b>report interest income in the sample, usual against redesigned questions</div><div><b data-n="io"></b>report it among the 64,343 other households</div><div><b>0.05</b>size of the difference, from 0 (same) to 1 (no overlap). It is real, but small</div></div></div>
+<p class="fine">Data: 2014 Annual Social and Economic Supplement of the Current Population Survey, US Census Bureau. Variables are selected by one test per variable with Holm's correction at level 0.05. This table is the first example under <a href="#try">Test your table</a>. The shuffles are drawn anew there, so the p-value can differ a little.</p></section>
+
+<section id="kinds" class="wrap"><h2>Sixteen kinds of change. Three it never saw.</h2>
+<p class="sub">Each number is the share of data sets in which a test notices the change, when the best of 18 existing tests notices about half. TWINS has power for every kind, and the three on the right were left out of its training.</p>
+<div class="heat" id="heat" tabindex="0" role="region" aria-label="Power of every test for every kind of change"></div>
+<p class="fine">Power at level 0.05, up to 500 observations and 1,000 variables. Outlined: the largest value for each kind. Every test is run with its default settings where it has them.</p></section>
+
+<section id="try" class="wrap"><h2>Now your table.</h2>
+<p class="sub">One row per observation, and one column that says which sample it belongs to. The test runs in this tab. <b>Your file never leaves your computer.</b></p>
+<div class="panel"><label class="drop" id="drop"><input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm" multiple><b>Drop a CSV or Excel file here</b> or click to choose one<small>You can also paste cells from a spreadsheet, or choose two files, one for each sample.</small></label>
+<div class="row"><span style="color:var(--mut)">No file at hand?</span><button type="button" class="btn small" data-ex="income">Income questions</button><button type="button" class="btn small" data-ex="threeway">Three-way dependence</button><button type="button" class="btn small" data-ex="same">One group, split in two</button></div>
+<div id="setup" hidden><p class="cap" id="info" style="margin-top:20px"></p><div class="row"><label>Sample column <select id="gcol"></select></label><label>Compare <select id="g1"></select></label><label>with <select id="g2"></select></label><button type="button" class="btn hot small" id="run">Run TWINS</button></div></div>
+<div id="busy" hidden><p class="cap" id="bline" aria-live="polite" style="margin-top:20px"></p><div class="meter"><i id="bfill"></i></div></div><div id="result" aria-live="polite"></div></div>
+<p class="fine">Columns with more than 20% missing values are left out, then rows with missing values. Text columns with at most ten different values become yes/no variables. TWINS was trained on 50 to 500 observations and up to 1,000 variables; larger tables are reduced to at most 1,000 random rows. The false-alarm rate is exact for any table whose rows are independent.</p></section>
+
+<section class="wrap" style="text-align:center"><h2>Same or different?</h2><p class="cta" style="justify-content:center"><a class="btn hot" href="#try">Test your table</a><a class="btn off" data-link="code" aria-disabled="true">Code, soon</a></p>
+<p class="who"><span>Guojun Zhu<sup>1,2</sup>,</span> <span>Chaoqi Wu<sup>3</sup>,</span> <span>Mingshuo Liu<sup>4</sup>,</span> <span>Zexi Cai<sup>5,*</sup>,</span> <span>Doudou Zhou<sup>1,*</sup></span></p>
+<ul class="aff"><li><span><sup>1</sup> Department of Statistics and Data Science,</span> <span>National University of Singapore</span></li><li><span><sup>2</sup> School of Mathematical Sciences,</span> <span>University of Chinese Academy of Sciences</span></li><li><span><sup>3</sup> Centre for Biomedical Data Science,</span> <span>Duke-NUS Medical School</span></li><li><span><sup>4</sup> Department of Statistics and Data Science,</span> <span>University of California, Davis</span></li><li><span><sup>5</sup> Department of Mathematics,</span> <span>University of Macau</span></li><li><sup>*</sup> Corresponding authors</li></ul></section>
+</main>
+<footer><div><p>TWINS: A Foundation Model for Two-Sample Testing.</p><p>The page stores nothing and sends nothing. The model runs with ONNX Runtime Web (MIT licence).</p></div></footer>
+<div class="tip" id="tip" role="status"></div>
+<script type="module" src="app.js"></script>
+</body></html>
