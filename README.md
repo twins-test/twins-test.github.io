@@ -4,7 +4,7 @@
 
 ![Two samples can look alike and still come from different distributions](preview.png)
 
-Do two samples come from the same distribution? TWINS answers with a p-value, the kinds of change and the variables that changed. On the page you can play against it, see how it reads a survey experiment, and test a table of your own.
+Do two samples come from the same distribution? TWINS answers with a p-value, the kinds of change and the variables that changed. On the page you can play against it, see how it reads a survey experiment and a study of Alzheimer's disease, and test a table of your own.
 
 The page is static. The model runs in the browser, and your data never leaves your computer. To run the page on your own machine, start `python3 -m http.server` in this folder and open `http://localhost:8000`.
 
