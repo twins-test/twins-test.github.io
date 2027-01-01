@@ -74,6 +74,8 @@ h4{font-size:22px;letter-spacing:-.02em;margin:0 0 14px}.more .two-up{border-top
 .vt th:not(:first-child),.vt td:not(:first-child){white-space:nowrap;padding-left:12px}.row label{white-space:nowrap}
 @media(max-width:560px){.row select{max-width:min(50vw,calc(100vw - 220px))}.tile .tag{font-size:10.5px;left:4px;top:4px;padding:1px 6px}.seg button{font-size:13.5px;padding:7px 11px}.facts b{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.ap{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px;table-layout:fixed}.ap th,.ap td{border-bottom:1px solid #211d3b;padding:11px 4px;text-align:center}.ap thead th{font-size:14.5px;font-weight:600;color:var(--mut);vertical-align:bottom;line-height:1.25}.ap tr>:first-child{width:31%;text-align:left;font-weight:500;padding-left:12px}.ap .me>*{background:#f2c14e1f;border-bottom-color:transparent;color:var(--gold);font-weight:750}.ap .me>:first-child{border-radius:12px 0 0 12px}.ap .me>:last-child{border-radius:0 12px 12px 0}.ap .grp th{color:var(--mut);font-size:14px;padding-top:20px}.ap .all :is(th,td){padding-top:6px;padding-bottom:6px}.ap small{display:block;color:var(--mut);font-size:13.5px;font-weight:400}.ap:lang(zh) thead th{word-break:keep-all}.ap .y{color:var(--x-t);font-weight:750;font-size:1.15em}.ap .me .y{color:var(--gold)}.ap .n{color:#5d577f}.ap .p{font-size:14px;color:var(--mut);white-space:nowrap}
+@media(max-width:560px){.ap{font-size:14px}.ap thead th{font-size:12px}.ap:lang(en) thead th div{writing-mode:vertical-rl;transform:rotate(180deg);margin:0 auto;white-space:nowrap;line-height:1.1}.ap th,.ap td{padding-left:1px;padding-right:1px}.ap tr>:first-child{width:37%;padding-left:8px}.ap .all th{font-size:13px}.ap .p{font-size:12px}.ap small{font-size:12px}}
 .who{font-size:clamp(17px,1.9vw,21px);font-weight:650;margin-top:52px;line-height:1.7}.who sup,.aff sup{font-size:.68em;line-height:0;color:var(--gold);font-weight:600}.aff{list-style:none;padding:0;margin-top:14px;color:var(--mut);font-size:14.5px;line-height:1.75}.who span,.aff span{display:inline-block}
 </style>
 </head>
@@ -116,6 +118,11 @@ h4{font-size:22px;letter-spacing:-.02em;margin:0 0 14px}.more .two-up{border-top
 <p class="sub">每个数字是检验发现差别的比例。差别的强度这样定：18 个已有检验中最好的一个大约能发现一半。TWINS 对每一类都有功效，最右边三类没有用来训练它。</p>
 <div class="heat" id="heat" tabindex="0" role="region" aria-label="每个检验对每类差别的功效"></div>
 <p class="fine">水平 0.05 下的功效，最多 500 个观测、1,000 个变量。白框是每一类中的最大值。各检验有默认设置的都用默认设置。</p></section>
+
+<section id="apart" class="wrap"><h2>TWINS 特别在哪里。</h2>
+<p class="sub">多数检验用事先定好的方式比较观测。从数据里学习比较方式的检验，要把样本拆开用。<b>TWINS 事先在模拟数据上学好了</b>，所以你的每一行数据都用来检验。它还能解释发现了什么差别。</p>
+<div class="panel"><div class="seg" role="group" aria-label="表格的行"><button type="button" id="a0" aria-pressed="true">按类别</button><button type="button" id="a1" aria-pressed="false">全部检验</button></div><div id="atab"></div></div>
+<p class="fine"><b>学习：</b>比较方式从数据中学来。<b>跨任务学习：</b>从其他检验或预测任务中学来。<b>为功效训练：</b>训练目标是检验的功效。<b>不拆样本：</b>样本不分成几份。<b>能解释：</b>报告差别的种类、涉及的变量和大小。</p></section>
 
 <section id="try" class="wrap"><h2>现在换你的表格。</h2>
 <p class="sub">每行一个观测，其中一列写明它属于哪一组。检验就在这个网页里算。<b>你的文件不会离开你的电脑。</b></p>

@@ -74,6 +74,8 @@ h4{font-size:22px;letter-spacing:-.02em;margin:0 0 14px}.more .two-up{border-top
 .vt th:not(:first-child),.vt td:not(:first-child){white-space:nowrap;padding-left:12px}.row label{white-space:nowrap}
 @media(max-width:560px){.row select{max-width:min(50vw,calc(100vw - 220px))}.tile .tag{font-size:10.5px;left:4px;top:4px;padding:1px 6px}.seg button{font-size:13.5px;padding:7px 11px}.facts b{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.ap{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px;table-layout:fixed}.ap th,.ap td{border-bottom:1px solid #211d3b;padding:11px 4px;text-align:center}.ap thead th{font-size:14.5px;font-weight:600;color:var(--mut);vertical-align:bottom;line-height:1.25}.ap tr>:first-child{width:31%;text-align:left;font-weight:500;padding-left:12px}.ap .me>*{background:#f2c14e1f;border-bottom-color:transparent;color:var(--gold);font-weight:750}.ap .me>:first-child{border-radius:12px 0 0 12px}.ap .me>:last-child{border-radius:0 12px 12px 0}.ap .grp th{color:var(--mut);font-size:14px;padding-top:20px}.ap .all :is(th,td){padding-top:6px;padding-bottom:6px}.ap small{display:block;color:var(--mut);font-size:13.5px;font-weight:400}.ap:lang(zh) thead th{word-break:keep-all}.ap .y{color:var(--x-t);font-weight:750;font-size:1.15em}.ap .me .y{color:var(--gold)}.ap .n{color:#5d577f}.ap .p{font-size:14px;color:var(--mut);white-space:nowrap}
+@media(max-width:560px){.ap{font-size:14px}.ap thead th{font-size:12px}.ap:lang(en) thead th div{writing-mode:vertical-rl;transform:rotate(180deg);margin:0 auto;white-space:nowrap;line-height:1.1}.ap th,.ap td{padding-left:1px;padding-right:1px}.ap tr>:first-child{width:37%;padding-left:8px}.ap .all th{font-size:13px}.ap .p{font-size:12px}.ap small{font-size:12px}}
 .who{font-size:clamp(17px,1.9vw,21px);font-weight:650;margin-top:52px;line-height:1.7}.who sup,.aff sup{font-size:.68em;line-height:0;color:var(--gold);font-weight:600}.aff{list-style:none;padding:0;margin-top:14px;color:var(--mut);font-size:14.5px;line-height:1.75}.who span,.aff span{display:inline-block}
 </style>
 </head>
@@ -116,6 +118,11 @@ h4{font-size:22px;letter-spacing:-.02em;margin:0 0 14px}.more .two-up{border-top
 <p class="sub">Each number is the share of data sets in which a test notices the change, when the best of 18 existing tests notices about half. TWINS has power for every kind, and the three on the right were left out of its training.</p>
 <div class="heat" id="heat" tabindex="0" role="region" aria-label="Power of every test for every kind of change"></div>
 <p class="fine">Power at level 0.05, up to 500 observations and 1,000 variables. Outlined: the largest value for each kind. Every test is run with its default settings where it has them.</p></section>
+
+<section id="apart" class="wrap"><h2>What sets TWINS apart.</h2>
+<p class="sub">Most tests compare the observations in a way that is fixed in advance. Those that learn it from data have to split the sample. <b>TWINS learned it beforehand, on simulated data</b>, so the test uses every row of yours. It also explains what it finds.</p>
+<div class="panel"><div class="seg" role="group" aria-label="Rows of the table"><button type="button" id="a0" aria-pressed="true">By family</button><button type="button" id="a1" aria-pressed="false">All tests</button></div><div id="atab"></div></div>
+<p class="fine"><b>Learned:</b> the comparison is learned from data. <b>Across tasks:</b> it is learned from other testing or prediction tasks. <b>Trained for power:</b> training aims at the power of the test. <b>No split:</b> the sample is not divided. <b>Explains:</b> reports the kinds of difference, the variables and the size.</p></section>
 
 <section id="try" class="wrap"><h2>Now your table.</h2>
 <p class="sub">One row per observation, and one column that says which sample it belongs to. The test runs in this tab. <b>Your file never leaves your computer.</b></p>
