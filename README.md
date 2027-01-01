@@ -17,3 +17,16 @@ The page is static. The model runs in the browser, and your data never leaves yo
 | `vendor` | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.31.1 (MIT licence) |
 
 Guojun Zhu, Chaoqi Wu, Mingshuo Liu, Zexi Cai and Doudou Zhou
+
+[Paper](https://arxiv.org/abs/2612.50175)
+
+```bibtex
+@misc{zhu2026twins,
+  title         = {A Foundation Model for Two-Sample Testing},
+  author        = {Zhu, Guojun and Wu, Chaoqi and Liu, Mingshuo and Cai, Zexi and Zhou, Doudou},
+  year          = {2026},
+  eprint        = {2612.50175},
+  archivePrefix = {arXiv},
+  primaryClass  = {stat.ME}
+}
+```
